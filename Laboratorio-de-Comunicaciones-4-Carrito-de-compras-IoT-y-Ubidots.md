@@ -45,6 +45,25 @@ A continuación se observa una tabla donde se expone el material necesario para 
 Fig 8. Tabla de Materiales.
 
 # Propuesta
+En primer lugar, se diseña en SolidWorks el carro de compras que se desea implementar, esto con el fin de que se tenga mejor manejo de los espacios, además el completo diseño del carro para ocultar circuitos y dejar lo más parecido a un prototipo real, por tanto se logra realizar el siguiente modelo 3D que consta de 16 piezas en total:
+
+IMAGEN CARRO
+
+Luego de diseñar el carro en SolidWorks se procede a obtener planos en escala real que permitan cortar las piezas en láser en mdf de grosor de 5mm y 3mm para así poder ensamblar el carro y empezar a hacer el montaje físico. Posteriormente se realizan las conexiones eléctricas a medida que se arma el carro de manera que se ensamblan los módulos RFID tanto para los productos en la parte frontal como para el pago en la parte trasera donde se encuentran los controles, además se conectan dos pulsadores que permiten determinar si la compra esta realizada o para cancelar la compra, asimismo, se tienen dos leds de comprobación. Estos componentes se explicarán más adelante en el apartado de “Protocolos empleados”. 
+
+Seguidamente una vez se tiene la parte física del carro ensamblada con los componentes se procede a realizar el circuito de control que irá en la parrilla de abajo para obtener un control y transmisión de datos totalmente inalámbrica. Inicialmente se conectan dos arduinos nano, un maestro y un esclavo, los cuales permitirán trabajar con los módulos RFID mencionados anteriormente a través de la comunicación SPI, además, el maestro tendrá el control de los demás elementos electrónicos como lo son los pulsadores y los leds. Por otra parte se usará una ESP32 -Wifi room para conectarse a Wifi y así lograr transferir los datos a la plataforma Ubidots a traves del protocolo HTTP, no obstante esta parte se explica más adelante cómo se logra trabajar el protocolo HTTP en Ubidots y cómo se diseña la plataforma de Ubidots para cumplir con los objetivos propuestos anteriormente. 
+
+Finalmente,  se implementa una alerta automatizada a través de la plataforma de Telegram, de manera que se envía la información del valor de la compra y si se realizó exitosamente el pago. Para ello se crea el bot en Telegram con ayuda de la app Bot Father, allí se coloca el nombre de la empresa tal y como se muestra a continuación:
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/cAR1.png)
+
+Como se observa en la figura anterior, con ayuda del comando /newbot se logra crear el bot de manera que sea único a nivel mundial en el servidor de Telegram, es por ello que se diseña la marca como “Amazing Fun Shop” con el fin de que sea única tanto para Telegram como para el carrito como tal. Posteriormente, con el comando /setuserpic se personaliza el bot poniendo una foto de perfil, es este caso se crea un Logotipo de la marca del carro y se pone de foto de perfil del bot como se ve a continuación:
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/CARRO%20TELE.png)
+
+Finalmente se añade un estado de bienvenida en la descripción del bot para una mejor personalización del producto y el enlace con los clientes para generar confianza del uso de Telegram. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/CAR.png)
 
 # Resultados
 
