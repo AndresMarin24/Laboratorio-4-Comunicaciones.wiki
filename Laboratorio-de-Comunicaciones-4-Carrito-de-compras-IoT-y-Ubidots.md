@@ -38,19 +38,20 @@ Figura 3. HTTP.
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_213516528.png)
 
-Figura 4. Iot.
+Figura 4. Seguridad Iot.
 
 # Esquema
 
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/Esquema.png)
 
-Fig 7. Esquema de conexión.
+Fig 5. Esquema de Conexión.
 
 # Materiales
 A continuación se observa una tabla donde se expone el material necesario para la elaboración del laboratorio en donde se expresa cada material y la cantidad del mismo.
 
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/Materiales.png)
 
-
-Fig 8. Tabla de Materiales.
+Fig 6. Tabla de Materiales.
 
 # Propuesta
 En primer lugar, se diseña en SolidWorks el carro de compras que se desea implementar, esto con el fin de que se tenga mejor manejo de los espacios, además el completo diseño del carro para ocultar circuitos y dejar lo más parecido a un prototipo real, por tanto se logra realizar el siguiente modelo 3D que consta de 16 piezas en total:
