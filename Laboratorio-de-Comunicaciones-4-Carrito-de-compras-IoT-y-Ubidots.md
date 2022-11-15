@@ -106,7 +106,7 @@ Figura 12. Transacción Realizada.
 
 Figura 13. Pago Realizado.
 
-i por el contrario se envía un “2”, se tiene la opción de cancelar la compra con el botón rojo o volver a intentar con otra tarjeta. Al finalizar este proceso, el carrito queda mostrando el nombre de la tienda y queda listo para que otro comprador llegue a utilizarlo. 
+Si por el contrario se envía un “2”, se tiene la opción de cancelar la compra con el botón rojo o volver a intentar con otra tarjeta. Al finalizar este proceso, el carrito queda mostrando el nombre de la tienda y queda listo para que otro comprador llegue a utilizarlo. 
 
 Para la transmisión de datos con el comando Serial.write se escribe el valor en el buffer. Y desde este, el comando Serial.read lo toma en el arduino receptor. Cada vez que lee un “1” o un “2”, se pone un nuevo valor en el buffer para que logre identificar la siguiente tarjeta. También se tuvo en cuenta que al enviar estos números, el receptor recibe su valor en el código ASCII siendo estos 49 y 50 correspondientemente. 
 
