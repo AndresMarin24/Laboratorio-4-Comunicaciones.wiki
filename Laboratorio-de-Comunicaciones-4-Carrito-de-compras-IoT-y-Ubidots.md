@@ -54,9 +54,7 @@ A continuación se observa una tabla donde se expone el material necesario para 
 Figura 6. Tabla de Materiales.
 
 
-# Propuesta
-
-# Procedimiento
+# Propuesta y Procedimiento
 
 Para este proyecto se propone desarrollar un modelo similar al de las tiendas físicas de Amazon para compras en supermercados, específicamente el desarrollo de un carro de mercado que permita saber qué productos se encuentran dentro de este para así calcular el costo total del mercado. Este proyecto se hace con la finalidad de ahorrar tiempo y hacer más eficiente las compras de los usuarios que tengan vínculo con la marca, es decir los usuarios registrados con la tarjeta y cuenta de membresía podrán hacer uso de esta metodología de compra donde no tendrá que hacer filas de pago, ni tener contacto con algún personal para realizar su compra. El pago se puede generar con una tarjeta de membresía.
 
