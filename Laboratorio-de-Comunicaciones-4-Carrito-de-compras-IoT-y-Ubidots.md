@@ -90,3 +90,15 @@ Como propuesta futura se podría mejorar la programación para que fuera más ef
 
 
 # Referencias
+
+[1] Bliznakoff del Valle, D. (2014, 6 noviembre). IoT: TECNOLOGÍAS, usos, tendencias y desarrollo futuro. https://openaccess.uoc.edu/bitstream/10609/40044/6/dbliznakoffTFM0115memoria.pdf
+
+[2] MDN Contributors. "Generalidades del protocolo HTTP - HTTP | MDN". MDN Web Docs. https://developer.mozilla.org/es/docs/Web/HTTP/Overview.
+
+[3] "Los riesgos de seguridad y las buenas prácticas de la Internet de las cosas". www.kaspersky.es. https://www.kaspersky.es/resource-center/preemptive-safety/best-practices-for-iot-security 
+
+[4] Rose, K., Eldridge, S. and Chapin, L., 2015. LA INTERNET DE LAS COSAS— UNA BREVE RESEÑA. [online] ˜ Internetsociety.org. Available at: ¡https://www.internetsociety.org/wpcontent/uploads/2017/09/report-InternetOfThings-20160817-es1.pdf¿
+
+[5] Incibe.es. 2016. Seguridad en la instalación y  uso de dispositivos IoT:. [online] Available at: ¡https://www.incibe.es/sites/default/files/contenidos/guias/doc/guiadeseguridad-iot.pdf¿ 
+
+[6] Cura, N., 2018. Transformación de Direcciones IP en Direcciones Fısicas (ARP Protocolo de Resolución de Direcciones. [online] Profesores.frc.utn.edu.ar. Available at: ¡https://www.profesores.frc.utn.edu.ar/sistemas/ingcura/archivos redes/arp.pdf¿
