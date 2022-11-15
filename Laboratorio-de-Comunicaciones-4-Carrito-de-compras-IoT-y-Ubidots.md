@@ -8,6 +8,7 @@
   La frecuencia de este protocolo se encuentra en las bandas de 2.4GHz y 5GHz, su alcance se establece para 100 en espacios abiertos o 20 en edificios, si se requiere más puede ser implementado repetidores y tiene aplicaciones en Routers, tablets, pc, etc.[1]
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_213154706.png)
+Figura 1. WiFi.
 
 * **RFID:** Sistema inalámbrico por radio frecuencias por medio de campos magnéticos para lectura e identificación por un lector, esta tecnología permite acoplar a objetos y a seres vivos para realizar seguimientos con transmisión unidireccional.
 Los métodos de uso son por medio de campos electromagnéticos cercanos al emisor, uso de dispositivos como baterías, funcionan de forma pasiva a la espera al  usar la energía emitida por el lector.[1]
@@ -69,7 +70,30 @@ Finalmente se añade un estado de bienvenida en la descripción del bot para una
 
 # Resultados
 
+ 
+Se puede observar que se logra realizar la propuesta donde se obtiene un prototipo funcional para realizar compras autónomamente. Una de las cosas que se tuvo que plasmar en esta idea es que fuera de fácil uso para los usuarios, y que de forma intuitiva lograran realizar compras. Esto se logró con ayuda de elementos como la LCD, los pulsadores y los led. 
 
+Estos elementos son de gran importancia ya que con cada acción se puede notificar al usuario como va con su compra, si se ingresó o se extrajo un producto del carrito, o simplemente para indicar si se está esperando el pago o puede seguir comprando. En esta aplicación es de gran importancia llegar a que los usuarios consideren que es fácil y útil su utilización. 
+
+Al programar y hacer un desarrollo en el que las personas van a intervenir es bastante importante, como se mencionó anteriormente, que sea fácil de usar, pero también es importante prever el uso que los usuarios le van a dar al carrito. Por esto se ponen diversas soluciones en el código, por ejemplo, qué pasa si el usuario pone la tarjeta de pagar en el sensor RFID de los productos, no se va a ejecutar.  O que por ejemplo si en el lector de las tarjetas se pone un producto, no se va a efectuar la compra.
+
+La pantalla LCD funciona con el protocolo I2C lo que permite controlarla únicamente con dos pines SDA y SCL. Esto se debe a que SCL es un reloj el cual marca el ritmo del envío de datos, mientras que el SDA recibe una cadena de pulsos lo cual define el carácter de la LCD. Este protocolo permite también que si se desea, más dispositivos en serie, se conecten a este mismo bus de datos. También permite optimizar el código, lo cual es importante al no tener el carro de mercado conectado a la red eléctrica, sino a baterías. 
+
+Pudimos ver también el funcionamiento de los sensores RFID, se pudo ver que estos no tienen mucho alcance en cuanto a la distancia, pero que para la aplicación están bien, aunque si se hiciera el carro de mercado ya para el uso diario, sería óptimo tener unos sensores con mayor alcance y que no fueran tan frágiles. Se pudo ver cómo cada elemento con esta tecnología tuviera un código,  lo cual hace que se tenga un grado de seguridad, ya que cada código corresponde a un usuario. 
+
+También se pudo ver que estos eran afectados por la corriente eléctrica ya que funcionan por acoplamiento electromagnético, cuando se pasaba un cable cerca, su lectura era modificada. Por esta razón la alimentación del circuito debe estar lo más lejana posible a estos sensores. 
+En la implementación se necesitan dos sensores RFID, y por lo tanto se decide que otro sea controlado por la ESP32 esclavo. Esto se debe a que esta tarjeta de desarrollo tiene solo un par de pines SDA y SCL, pero que con la librería Wire.h se pueden tener dos canales, pero con RFID y la LCD, no había más pines para su conexión. Por esta razón y para no saturar más el código se decide utilizar otra tarjeta únicamente con este otro sensor.
+Lo que hace esta ESP32 es que al realizar la lectura, y tener una coincidencia con las tarjetas de usuario, se manda un 1, el cual la ESP32 maestro recibe y lo toma como un pago. Esta comunicación es de tipo serial, y se da con la conexión entre el transmisor de la ESP esclavo y la recepción del maestro. Estos sensores RFID funcionan con el protocolo de comunicación SPI. Esta comunicación realiza un envío y recepción simultánea con el microcontrolador a un cierto reloj, mientras que se va multiplexando su dirección.
+
+A comparación del SPI con el protocolo I2C, en el SPI hay una mayor utilización de pines, y el bus solo puede ser conectado a un elemento en SPI, mientras que en I2C, se pueden conectar más dispositivos. Una de sus ventajas es que tiene comunicación Full duplex es decir que tiene una comunicación bidireccional y simultánea. 
+
+Este primer sensor se encuentra en una rampa de manera que al pasar el producto para introducir al carro de compras este pueda ser detectado y enviado a la factura para gestionar la sumatoria de precios y generar la compra de los distintos productos. Por otra parte, el segundo de ellos se utiliza en la parte trasera del carro donde se observa el mando de control, allí se encuentra el RFID encargado de detectar e identificar la tarjeta o el llavero de suscripción al almacén de manera que permitirá desde allí pagar la factura de las compras realizadas, permitiendo acumular puntos y dinero para la compra de productos del almacén. A continuación se muestra los respectivos RFID:
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/1.png)
+Figura #. RFID rampa que lee los productos ingresados al carro de compras.
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/2.png)
+Figura #.
 # Conclusiones
 
 En conclusión se obtuvo un prototipo de un carro de Mercado funcional y óptimo. Este es amigable con el usuario y su interacción con los clientes es sencilla. Y al realizar una aplicación que involucra al público es de gran importancia contemplar todos los caminos que una persona puede tomar con su utilización para que con la programación siempre se lleve a una compra exitosa. 
