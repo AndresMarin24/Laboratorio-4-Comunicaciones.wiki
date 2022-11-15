@@ -8,6 +8,7 @@
   La frecuencia de este protocolo se encuentra en las bandas de 2.4GHz y 5GHz, su alcance se establece para 100 en espacios abiertos o 20 en edificios, si se requiere más puede ser implementado repetidores y tiene aplicaciones en Routers, tablets, pc, etc.[1]
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_213154706.png)
+
 Figura 1. WiFi.
 
 * **RFID:** Sistema inalámbrico por radio frecuencias por medio de campos magnéticos para lectura e identificación por un lector, esta tecnología permite acoplar a objetos y a seres vivos para realizar seguimientos con transmisión unidireccional.
@@ -17,9 +18,13 @@ Los métodos de uso son por medio de campos electromagnéticos cercanos al emiso
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_212750672.png)
 
+Figura 2. RFID.
+
 * **Protocolo HTTP:** Por sus siglas significa “Hypertext Transfer Protocol” y es que este protocolo consiste en la petición de datos y recursos por parte de un cliente, resaltando que este protocolo utiliza la estructura de cliente-servidor, es decir, que cuando el cliente inicia una petición de abrir una página web este protocolo lo que hace es obtener los recursos de dicha página como documentos html o subdocumentos que contienen las distintas partes que componen la página, un documento puede contener las imágenes, otro el estilo de la página en CSS, otro el texto, otro los vídeos y así sucesivamente. A continuación se puede mostrar una imagen que representa el funcionamiento de este protocolo de IoT y usado comúnmente en navegadores Web.[2] 
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_212622629.png)
+
+Figura 3. HTTP.
 
   Ahora bien, si se observa a detalle se puede ver que el cliente y el servidor siempre van intercambiando información de manera que en este protocolo se le dice “petición” a todo aquello que envía el cliente mientras que lo que envía el servidor se llama “respuesta”. Cabe mencionar que en este protocolo existen varios intermediarios en esta estructura de cliente- servidor, dichos intermediarios se llaman proxys y ayudan a hacer gateways o caches de la información que se envía tanto en respuesta como en petición. [2]
 
@@ -32,6 +37,8 @@ Los métodos de uso son por medio de campos electromagnéticos cercanos al emiso
   Ahora bien, algunos ejemplos de vulneración de seguridad de IoT que se han presenciado en el mundo en los últimos años es el de 2016, pues este ciberataque de la Botnet Mirai fue algo inesperado, este ataque fue básicamente la infección de computadores con malware para que los ciberatacantes pudieran realizar tareas automatizadas sin el consentimiento o permiso de los dueños de los computadores de manera que este malware se esparció generando como resultado la cancelación temporal de servicios comunes de web como Spotify, Paypal e incluso Netflix. Otro ejemplo es el de 2018 con el malware VPNFilter, pues este ataque fue devastador dado a que infectó a más de medio millón de enrutadores en 50 países de manera que a medida que pasaba la información por estos enrutadores este malware la bloqueaba y robaba contraseñas, generando robo de identidad y demás cosas. Por otro lado, se observa un ejemplo más reciente como el del Tesla Model X en 2020, un ciberatacante aprovechó una ventana de vulnerabilidad en el sistema de bluetooth del auto para hackearlo en menos de dos minutos y así poder encender el coche y arrancarlos. Finalmente, el año pasado hubo un ciberataque a Verkada cuando sus cámaras fueron hackeadas, esta empresa de cámaras fue atacada de manera que recolectaron 150 mil transmisiones en directo de cámaras ubicadas en lugares públicos como escuelas, hospitales e incluso prisiones y también en lugares privados como empresas.  [3]
 
   ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_213516528.png)
+
+Figura 4. Iot.
 
 # Esquema
 
