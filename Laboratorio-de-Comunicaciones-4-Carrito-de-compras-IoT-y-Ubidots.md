@@ -44,14 +44,14 @@ Figura 4. Seguridad Iot.
 
 ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/Esquema.png)
 
-Fig 5. Esquema de Conexión.
+Figura 5. Esquema de Conexión.
 
 # Materiales
 A continuación se observa una tabla donde se expone el material necesario para la elaboración del laboratorio en donde se expresa cada material y la cantidad del mismo.
 
 ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/Materiales.png)
 
-Fig 6. Tabla de Materiales.
+Figura 6. Tabla de Materiales.
 
 
 # Propuesta
@@ -62,38 +62,133 @@ Para este proyecto se propone desarrollar un modelo similar al de las tiendas f�
 
 El carro tendrá comunicación Wi-Fi con la cual podrá enviar la información de cada compra  a bases de datos establecidas y dos módulos RFID (SPI) en cada extremo de las paredes del carro, uno interno encargado de realizar la lectura de los códigos de los productos y una lista con los productos almacenados, y otro de estos sensores para realizar la lectura de la tarjeta de la membresía. Cada vez que el cliente agregue algún producto al carro este presentará la lista junto al dinero acumulado de compra, además un testigo de luz, emitirá una señal verde de confirmación cada vez que ingrese un producto o en caso contrario una indicación roja para identificar que dicho producto fue retirado del carro. 
 
-Con los materiales mostrados previemente se realiza la programación de los sensores RFID, los leds, los pulsadores y la LCD. Esto hace con tarjetas ESP32, una maestro y una esclavo.  
+Con los materiales mostrados previemente se realiza la programación de los sensores RFID, los leds, los pulsadores y la LCD. Esto hace con tarjetas ESP32, una maestro y una esclavo. A la ESP32 maestro se conecta la LCD, donde se van a mostrar los mensajes al usuario mientras se van realizando las compras. Uno de los módulos RFID funciona para registrar los productos que se van introduciendo al carro de mercado, mientras que el otro módulo lee las tarjetas de membresía para realizar el pago. El RFID de lectura de los productos también va a la tarjeta Maestro, mientras que la de la lectura de las tarjetas va a la ESP32 que funciona como esclavo. Igualmente los pulsadores y los leds se configuran con la ESP32 Maestro.
+
+Al llegar al carro de mercado se puede ver una pantalla LCD en la cual se puede ver el nombre de la tienda. Este carro tiene 2 botones, uno rojo y uno verde, los cuales sirven para iniciar con la compra (verde) y finalizarla (rojo).
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/11.png)
+
+Figura 7. LCD Inicio.
+
+Al oprimir el botón verde se iniciará la compra indicando esto con un led verde y con un aviso en la pantalla LCD. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/22.png)
+
+Figura 8. Mensaje Bienvenida.
+
+Los productos se van a reconocer con los sensores RFID, ya que estos tienen su propio sticker con su secuencia. Se tienen 12 objetos para la compra los cuales se identifican con 4 colores diferentes simulando los productos. Al registrar cada uno de estos aparece en la pantalla el nombre del producto y la cantidad que se va ingresando al carro. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/33.png)
+
+Figura 9. RFID Lectura Producto.
+
+Para esto, se registran previamente los códigos de estos stickers, para así reconocer cada uno de los productos.
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/4.png)
+
+Figura 10. Códigos RFID.
+
+Para trabajar con la pantalla LCD se utiliza la librería de LiquidCristal I2C, por lo tanto esta pantalla se trabaja con ese protocolo. Para los módulos RFID se trabaja con la librería MFRC522 ya que se tiene protocolo SPI para su comunicación con la ESP32. Cada vez que se ingresa un producto, el led verde parpadea, para que así el usuario sepa que se introdujo un producto al carro, si por el contrario, se desea retirar ese producto de la compra, se debe volver a pasar por el módulo RFID, y al reconocer que su código fue registrado previamente, este se retira de la compra, y se indica esto con el led rojo. 
+
+El programa va contabilizando el número de unidades de cada color y por lo tanto también es capaz de realizar el total de la compra. Al oprimir el botón rojo se hace la finalización de la compra, por lo tanto la pantalla muestra el número total de productos y el costo total de la compra. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/5.png)
+
+Figura 11. Total de la Compra. 
+
+Posteriormente sale un anuncio que le dice al usuario que está esperando el pago, y por lo tanto se debe poner la tarjeta de usuario en el otro sensor RFID para su reconocimiento. Por lo tanto se utilizó comunicación serial entre estas dos tarjetas para así leer las tarjetas de usuario y comunicarle al la ESP32 Maestro que efectivamente se realizó el pago. 
+
+Por lo tanto, cuando esta otra ESP32 lee las tarjetas de usuario se dirige a la base de datos para ver si el usuario está registrado, si es así se envía el número “1”,  si se pone en el lector una tarjeta no registrada se envía el “2”.  Cuando la ESP32 maestro recibe este número, si es “1” la pantalla muestra que la transacción fue exitosa. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/6.png)
+
+Figura 12. Transacción Realizada.
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/7.png)
+
+Figura 13. Pago Realizado.
+
+i por el contrario se envía un “2”, se tiene la opción de cancelar la compra con el botón rojo o volver a intentar con otra tarjeta. Al finalizar este proceso, el carrito queda mostrando el nombre de la tienda y queda listo para que otro comprador llegue a utilizarlo. 
+
+Para la transmisión de datos con el comando Serial.write se escribe el valor en el buffer. Y desde este, el comando Serial.read lo toma en el arduino receptor. Cada vez que lee un “1” o un “2”, se pone un nuevo valor en el buffer para que logre identificar la siguiente tarjeta. También se tuvo en cuenta que al enviar estos números, el receptor recibe su valor en el código ASCII siendo estos 49 y 50 correspondientemente. 
+
+En cuanto a la programación de los leds se declaran como salidas sus pines de control, y para los pulsadores se declaran como entradas para la lectura de la señal. Se utilizó la librería Wire.h para definir los pines del RFID y de la LCD como I2C, ya que como ambos necesitan pines de SDA y SCL, y por defecto este microcontrolador solo trae unos destinados para este propósito, por esto se deben activar otros con la librería. 
+
+Al tener el circuito implementado se procede a diseñar en SolidWorks el carro de compras que se desea implementar, esto con el fin de que se tenga mejor manejo de los espacios, además el completo diseño del carro para ocultar circuitos y dejar lo más parecido a un prototipo real, por tanto se logra realizar el siguiente modelo 3D que consta de 16 piezas en total:
 
 
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/8.png)
 
+Figura 14. Vista 1 Carro Supermercado Prototipo.
 
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/9.png)
 
+Figura 15. Vista 2 Carro Supermercado Prototipo.
 
+Luego de diseñar el carro en SolidWorks se procede a obtener planos en escala real que permitan cortar las piezas en láser en mdf de grosor de 5mm y 3mm para así poder ensamblar el carro y empezar a hacer el montaje físico. Posteriormente se realizan las conexiones eléctricas a medida que se arma el carro de manera que se ensamblan los módulos RFID tanto para los productos en la parte frontal como para el pago en la parte trasera donde se encuentran los controles, además se conectan dos pulsadores que permiten determinar si la compra está realizada o para cancelar la compra, asimismo, se tienen dos leds de comprobación. 
 
+Las tarjetas ESP 32 se utilizan con el propósito de conectarlas a la red WiFi, y así lograr transferir los datos a la plataforma Ubidots a través del protocolo HTTP y para el envío de mensajes a Telegram. 
 
+En Ubidots se va a almacenar el valor de las unidades existentes en la tienda. Por lo tanto se utiliza este servidor como una base de datos. Con el protocolo HTTP se envían estos valores conectando la tarjeta al WiFi y posteriormente conociendo el ID y el Token de la sesión de dicho programa. Para esta comunicación se debe incluir la librería Ubidots.h. 
 
+Para enviar los datos se utiliza el siguiente comando:
 
-En primer lugar, se diseña en SolidWorks el carro de compras que se desea implementar, esto con el fin de que se tenga mejor manejo de los espacios, además el completo diseño del carro para ocultar circuitos y dejar lo más parecido a un prototipo real, por tanto se logra realizar el siguiente modelo 3D que consta de 16 piezas en total:
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/10.png)
 
-![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_225510396.png)
+Figura 16. Envio Datos a Ubidots.
 
-![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_225631440.png)
+Para el diseño de la interfaz en Ubidots se utilizan imágenes diseñadas previamente a las cuales se les asigna un link HTTP, y se programan en Javascript para sus funciones y en CSS para el texto y su ubicación. Mientras con HTML se realiza el llamado de las imágenes con el protocolo HTTP. 
 
-Luego de diseñar el carro en SolidWorks se procede a obtener planos en escala real que permitan cortar las piezas en láser en mdf de grosor de 5mm y 3mm para así poder ensamblar el carro y empezar a hacer el montaje físico. Posteriormente se realizan las conexiones eléctricas a medida que se arma el carro de manera que se ensamblan los módulos RFID tanto para los productos en la parte frontal como para el pago en la parte trasera donde se encuentran los controles, además se conectan dos pulsadores que permiten determinar si la compra esta realizada o para cancelar la compra, asimismo, se tienen dos leds de comprobación. Estos componentes se explicarán más adelante en el apartado de “Protocolos empleados”. 
+Para cada imágen de la interfaz se debe incluir el ID de la variable que se le asigna. Esta interfaz se puede ver a continuación:
 
-Seguidamente una vez se tiene la parte física del carro ensamblada con los componentes se procede a realizar el circuito de control que irá en la parrilla de abajo para obtener un control y transmisión de datos totalmente inalámbrica. Inicialmente se conectan dos arduinos nano, un maestro y un esclavo, los cuales permitirán trabajar con los módulos RFID mencionados anteriormente a través de la comunicación SPI, además, el maestro tendrá el control de los demás elementos electrónicos como lo son los pulsadores y los leds. Por otra parte se usará una ESP32 -Wifi room para conectarse a Wifi y así lograr transferir los datos a la plataforma Ubidots a traves del protocolo HTTP, no obstante esta parte se explica más adelante cómo se logra trabajar el protocolo HTTP en Ubidots y cómo se diseña la plataforma de Ubidots para cumplir con los objetivos propuestos anteriormente. 
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/111.png)
 
-Finalmente,  se implementa una alerta automatizada a través de la plataforma de Telegram, de manera que se envía la información del valor de la compra y si se realizó exitosamente el pago. Para ello se crea el bot en Telegram con ayuda de la app Bot Father, allí se coloca el nombre de la empresa tal y como se muestra a continuación:
+Figura 17. Interfaz Ubidots.
 
-![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_230431549.png)
+Como se puede ver hay cuatro círculos de colores en la parte superior, los cuales muestran el inventario existente. Tenemos 4 productos de esos colores, y por lo tanto al realizar una compra exitosamente, se descuentan las unidades correspondientes. 
+
+También el total de ventas se va acumulando entre las compras que se realizan y se envía esto a la interfaz. Cada vez que se realiza una compra la cual termina en una transacción, se realiza el envío de estos datos y se va sumando una unidad por cada usuario a esta variable, para poder observar cuántos usuarios han ido. 
+
+Ubidots también permite crear eventos, y por lo tanto se crean 4 de estos para enviar un correo electrónico cuando un producto se agote. Cuando esto suceda, y pase un minuto, se va a enviar una notificación al correo y así el propietario de la tienda puede llevar más productos. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/12.png)
+
+Figura 18. Notificación Ubidots.
+
+Finalmente,  se implementa una alerta automatizada a través de la plataforma de Telegram, de manera que se envía la información de la base de datos, el valor total que se ha vendido y el número de usuarios. Para ello se crea el bot en Telegram con ayuda de la app Bot Father, allí se coloca el nombre de la empresa tal y como se muestra a continuación:
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/13.png)
+
+Figura 19. BotFather Crear Bot. 
 
 Como se observa en la figura anterior, con ayuda del comando /newbot se logra crear el bot de manera que sea único a nivel mundial en el servidor de Telegram, es por ello que se diseña la marca como “Amazing Fun Shop” con el fin de que sea única tanto para Telegram como para el carrito como tal. Posteriormente, con el comando /setuserpic se personaliza el bot poniendo una foto de perfil, es este caso se crea un Logotipo de la marca del carro y se pone de foto de perfil del bot como se ve a continuación:
 
-![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_230235542.png)
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/14.png)
+
+Figura 20. Foto de Perfil Bot.
 
 Finalmente se añade un estado de bienvenida en la descripción del bot para una mejor personalización del producto y el enlace con los clientes para generar confianza del uso de Telegram. 
 
-![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_230130860.png)
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/15.png)
+
+Figura 21. Configuración Bot.
+
+Con el bot creado se envían mensajes por telegram conectando la tarjeta a WiFi. Se utilizan las librerías <WiFiClientSecure.h>, <WiFi.h>, <UniversalTelegramBot.h> y <ArduinoJson.h>. Posteriormente se debe tener el token del bot el cual es único y por seguridad no se debe mostrar, ya que cualquiera que lo tenga puede alterar sus mensajes. También hay que tener el ID del chat al cual el bot va a enviar los mensajes, que sería el dueño de la tienda. 
+
+El envío de mensajes se realiza con el siguiente código:
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/16.png)
+
+Figura 22. Envio Datos Telegram.
+
+Por lo tanto, al finalizar la compra se le envía por telegram al dueño del supermercado la base de datos para que pueda saber cuántos productos se han vendido, se le envía el total de las ventas y el número de usuarios que han realizado transacciones. 
+
+Si algún producto se llega a agotar, también se envía una notificación diciendo qué producto se acabó para realizar su reabastecimiento. 
+
+![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/17.jpg)
+
+Figura 23. Notificaciones Telegram
+
 
 # Resultados
 
