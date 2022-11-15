@@ -53,7 +53,26 @@ A continuación se observa una tabla donde se expone el material necesario para 
 
 Fig 6. Tabla de Materiales.
 
+
 # Propuesta
+
+# Procedimiento
+
+Para este proyecto se propone desarrollar un modelo similar al de las tiendas físicas de Amazon para compras en supermercados, específicamente el desarrollo de un carro de mercado que permita saber qué productos se encuentran dentro de este para así calcular el costo total del mercado. Este proyecto se hace con la finalidad de ahorrar tiempo y hacer más eficiente las compras de los usuarios que tengan vínculo con la marca, es decir los usuarios registrados con la tarjeta y cuenta de membresía podrán hacer uso de esta metodología de compra donde no tendrá que hacer filas de pago, ni tener contacto con algún personal para realizar su compra. El pago se puede generar con una tarjeta de membresía.
+
+El carro tendrá comunicación Wi-Fi con la cual podrá enviar la información de cada compra  a bases de datos establecidas y dos módulos RFID (SPI) en cada extremo de las paredes del carro, uno interno encargado de realizar la lectura de los códigos de los productos y una lista con los productos almacenados, y otro de estos sensores para realizar la lectura de la tarjeta de la membresía. Cada vez que el cliente agregue algún producto al carro este presentará la lista junto al dinero acumulado de compra, además un testigo de luz, emitirá una señal verde de confirmación cada vez que ingrese un producto o en caso contrario una indicación roja para identificar que dicho producto fue retirado del carro. 
+
+Con los materiales mostrados previemente se realiza la programación de los sensores RFID, los leds, los pulsadores y la LCD. Esto hace con tarjetas ESP32, una maestro y una esclavo.  
+
+
+
+
+
+
+
+
+
+
 En primer lugar, se diseña en SolidWorks el carro de compras que se desea implementar, esto con el fin de que se tenga mejor manejo de los espacios, además el completo diseño del carro para ocultar circuitos y dejar lo más parecido a un prototipo real, por tanto se logra realizar el siguiente modelo 3D que consta de 16 piezas en total:
 
 ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/imagen_2022-11-09_225510396.png)
