@@ -210,10 +210,25 @@ A comparación del SPI con el protocolo I2C, en el SPI hay una mayor utilizació
 Este primer sensor se encuentra en una rampa de manera que al pasar el producto para introducir al carro de compras este pueda ser detectado y enviado a la factura para gestionar la sumatoria de precios y generar la compra de los distintos productos. Por otra parte, el segundo de ellos se utiliza en la parte trasera del carro donde se observa el mando de control, allí se encuentra el RFID encargado de detectar e identificar la tarjeta o el llavero de suscripción al almacén de manera que permitirá desde allí pagar la factura de las compras realizadas, permitiendo acumular puntos y dinero para la compra de productos del almacén. A continuación se muestra los respectivos RFID:
 
 ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/1.png)
-Figura #. RFID rampa que lee los productos ingresados al carro de compras.
+
+Figura 24. RFID rampa que lee los productos ingresados al carro de compras.
 
 ![](https://github.com/AndresMarin24/Laboratorio-4-Comunicaciones/blob/main/Imagenes/2.png)
-Figura #.
+
+Figura 25. RFID y mando de Control. Lector de tarjetas de Membresia.
+
+Por otro lado tenemos la conexión a WiFi, la cual se hace con la ESP32 maestro que ya trae integrado su módulo. Al conectar a la red, lo que se hace es obtener una dirección IP, donde se puede enviar y recibir información. 
+
+Con la plataforma Ubidots podemos hacer una transferencia de datos de forma inalámbrica gracias al WiFi y su funcionamiento por radiofrecuencia. Para el envío de datos a Ubidots se utiliza el protocolo HTTP, lo que hace que a partir del token y ID de la cuenta, se tome una url que es la dirección de envío de los datos. Es un poco más lenta, pero el envío se hace correctamente. 
+
+Este protocolo HTTP también se utiliza en la interfaz de ubidots, ya que se crean imágenes a las cuales se les asignan url y lo que hace ubidots es tomarlas de cada dirección. Esto se realiza con el gadget de HTML Canvas en esta plataforma. Y para su programación se debe programar su función y comportamiento con CSS, JavaScript y html, indicando sus factores físicos y la dirección ID y token de la variable a mostrar. 
+
+Ubidots funciona como un servidor en la nube lo que permite tener un acceso desde cualquier parte del mundo, se puede acceder también desde diversos dispositivos con su aplicación. Es una plataforma robusta que permite también la creación de eventos y notificaciones según los datos que envía. 
+
+Finalmente, se hace también la comunicación con Telegram, para notificar al propietario de la tienda sobre sus ventas y base de datos. Esta comunicación se hace a partir de un ID del chat de destino y el token del bot, y se logra debido a las librerías que incluye el entorno de Arduino para su fácil utilización, donde únicamente se necesita la conexión a través de WiFi.
+
+El internet de las cosas permite controlar diversos dispositivos como sensores, indicadores luminosos, botones y más para determinadas funciones, conectando a la red y permitiendo un acceso global este proyecto es un ejemplo del desarrollo IOT. 
+
 # Conclusiones
 
 En conclusión se obtuvo un prototipo de un carro de Mercado funcional y óptimo. Este es amigable con el usuario y su interacción con los clientes es sencilla. Y al realizar una aplicación que involucra al público es de gran importancia contemplar todos los caminos que una persona puede tomar con su utilización para que con la programación siempre se lleve a una compra exitosa. 
