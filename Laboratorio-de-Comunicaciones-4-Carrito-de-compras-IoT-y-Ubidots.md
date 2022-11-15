@@ -73,12 +73,20 @@ Finalmente se añade un estado de bienvenida en la descripción del bot para una
 # Conclusiones
 
 En conclusión se obtuvo un prototipo de un carro de Mercado funcional y óptimo. Este es amigable con el usuario y su interacción con los clientes es sencilla. Y al realizar una aplicación que involucra al público es de gran importancia contemplar todos los caminos que una persona puede tomar con su utilización para que con la programación siempre se lleve a una compra exitosa. 
+
 Se aplican diversos protocolos para conectar los elementos involucrados en el proceso. Se tiene la pantalla LCD con comunicación I2C, siendo muy eficiente y reduciendo el cableado, así como su fácil utilización y alta velocidad.
+
 Se utiliza el protocolo SPI para la conexión de los sensores RFID, permitiendo una comunicación Dúplex rápida para la lectura y envío de los códigos. Al utilizar dos dispositivos con comunicación SPI y uno con I2C, fue necesario recurrir a otro microcontrolador para poder utilizarlos simultáneamente debido a los pines SDA y SCL. 
+
 También se pudo ver que una de las desventajas de los RFID es que son muy frágiles y se dañan con facilidad, que el alcance en cuanto a distancia es pequeño y que su lectura se puede ver afectada por la alimentación. Para propuestas futuras, se podría tener en cuenta otra referencia de sensor, pero su tecnología es bastante óptima y segura permitiendo unicidad en la lectura de códigos y seguridad.
+
 De igual forma se puede ver que la transmisión de forma serial también es aplicada para la comunicación entre los microcontroladores. Es una comunicación rápida si solo es para enviar un carácter y tomar una decisión lo que permite tener una eficiencia en el código sin saturar los microcontroladores. 
+
 Se puede ver que también se realiza la comunicación WiFi la cual nos permite el envío de datos a la plataforma de Ubidots para crear una base de datos en un servidor en la nube. Este envío se hace de forma efectiva con el protocolo http, a partir del token y ID de el tablero. Es una plataforma robusta y direccionada al internet de las cosas que permite tener acceso a esta desde cualquier dispositivo y lugar.
+
 También por WiFi se logra la comunicación por Telegram para notificar el estado de la tienda, pero si se quisiera escalar el proyecto, este envío de mensajes por telegram podría ser utilizado para notificar al usuario de su compra. 
+
 Como propuesta futura se podría mejorar la programación para que fuera más eficiente y más robusta. También se podría realizar tener una base de datos con más información, que por ejemplo pudiera tener la información de los usuarios, sus respectivas tarjetas de membresía y su número de celular para identificar al usuario y notificarlo sobre promociones y compras. 
+
 
 # Referencias
